@@ -31,4 +31,11 @@ public class UserPageDTO {
      * 邮箱（模糊查询）
      */
     private String email;
+
+    /**
+     * 用户状态
+     * 1：启用
+     * 0：禁用
+     */
+    private Integer status;
 }

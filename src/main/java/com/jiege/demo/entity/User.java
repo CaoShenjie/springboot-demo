@@ -13,13 +13,31 @@ public class User {
     @Schema(description = "用户名")
     @NotBlank(message = "用户名不能为空！")
     private String username;
+    private String password;
+
 
     @Schema(description = "年龄")
-    @Max(value = 100,message = "年龄不能大于100岁！")
-    @Min(value = 1,message = "年龄不能小于1岁！")
+    @Max(value = 100, message = "年龄不能大于100岁！")
+    @Min(value = 1, message = "年龄不能小于1岁！")
     private Integer age;
 
     @Email(message = "邮箱格式错误！")
+    /**
+     * 用户状态
+     *
+     * 1正常
+     * 0禁用
+     */
+    private Integer status;
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
     private String email;
 
     public String getEmail() {
@@ -40,6 +58,14 @@ public class User {
 
     public String getUsername() {
         return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public void setUsername(String username) {

@@ -21,6 +21,12 @@ public class Result <T>{
     }
 
 
+    public static <T> Result<T> error(Integer code,String message){
+
+        return new Result<>(code,message,null);
+
+    }
+
     public static <T> Result<T> error(String message){
 
         return new Result<>(500,message,null);
@@ -31,5 +37,13 @@ public class Result <T>{
 
         return new Result<>(400,message,null);
 
+    }
+
+    public static Result success() {
+        return new Result<>(200,"success",null);
+    }
+
+    public static <T> Result<T> fail(Integer code, String message) {
+        return new Result<>(code, message, null);
     }
 }

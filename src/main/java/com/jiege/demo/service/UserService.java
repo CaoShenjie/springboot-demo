@@ -3,6 +3,7 @@ package com.jiege.demo.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.jiege.demo.dto.UserAddDTO;
 import com.jiege.demo.dto.UserPageDTO;
+import com.jiege.demo.dto.UserUpdateDTO;
 import com.jiege.demo.entity.User;
 import com.jiege.demo.mapper.UserMapper;
 import com.jiege.demo.vo.UserVO;
@@ -18,8 +19,19 @@ public interface UserService {
 
     boolean add(UserAddDTO
                 userAddDTO);
+    Page<UserVO> page(
+            Long pageNum,
+            Long pageSize,
+            String username
+    );
 
     boolean update(User user);
+    /**
+     * 修改用户
+     *
+     * @param dto 修改用户请求对象
+     */
+    boolean update(UserUpdateDTO dto);
 
     boolean delete(Long id);
 }
